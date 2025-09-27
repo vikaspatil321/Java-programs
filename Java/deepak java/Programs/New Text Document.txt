@@ -1,0 +1,30 @@
+///How remove  element from  Array
+import java.util.*;
+class DeleteElement{
+
+public static void main(String[]args){
+
+int a[]={10,20,30,40,40,50};
+
+int delElement=30;
+
+for(int i=0;i<a.length;i++){
+
+
+if(delElement==a[i]){
+
+for(int j=i;j<a,length;j++){
+
+a[j]==a[j+1];
+
+}
+}
+
+
+
+}
+for(int i=0;i<a.length;a++){
+System.out.println(a[i]+ "");
+}
+}
+}
