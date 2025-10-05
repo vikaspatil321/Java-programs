@@ -1,0 +1,15 @@
+Server id:  BITM-XJIY-VWG4-9B9S
+
+email: vikaspatil134@gmail.com
+username:patilvikas134@gmail.com
+pass: 7387505436
+
+Jira Link:  http://localhost:8080/secure/WelcomeToJIRA.jspa
+
+Jira APIs Url: https://docs.atlassian.com/software/jira/docs/api/REST/9.10.0/
+
+Url to authentication of user
+
+cookies login url:https://developer.atlassian.com/server/jira/platform/cookie-based-authentication/
+
+

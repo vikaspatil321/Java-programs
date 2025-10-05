@@ -1,0 +1,16 @@
+{
+
+"fields":{
+
+"project":
+{
+"key" : "QCA"
+},
+
+"summary":"Rest Api defect",
+"Description":"creating issue while doing API Testing",
+"issuetype":{
+"name":"Bug"
+}
+}
+}

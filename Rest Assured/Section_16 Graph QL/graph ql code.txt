@@ -1,0 +1,28 @@
+// Online Java Compiler
+// Use this editor to write, compile and run your Java code online
+
+class GraphSqlQuery {
+    public static void main(String[] args) {
+        System.out.println("Try programiz.pro");
+      //Retrive data through graph QL  
+      int characterId = 14;
+      String response =   given().log().all().header("Content-Type","Application/json")
+        .body("{"query":"query ($characterId: Int!,$episodeId:Int!,$name: String!,$episode:String!) {\n\n  character(characterId: $characterId) {\n\n    name\n\n    gender\n\n    status\n\n    id\n\n  }\n\n     episode(episodeId: $episodeId) {\n\n    id\n\n    name\n\n    air_date\n\n    episode\n\n  }\n\n  characters(filters: {name: $name}) {\n\n    info {\n\n      count\n\n      pages\n\n    }\n\n  }\n\n  location(locationId:132){\n\n    name\n\n    type\n\n  }\n\n  episodes(filters: {episode: $episode}) {\n\n    result {\n\n      name\n\n      id\n\n      air_date\n\n      episode\n\n    }   \n\n  }\n\n}\n\n","variables":{"characterId":129,"episodeId":91,"name":"rahul","episode":"hulu"}}")
+        .when().post("https://rahulshettyacademy.com/gq/graphql").then()
+        .extract().response().asString();
+        
+        JsonPath js = new JsonPath(response);
+       String characterName =  js.get("Data.character.name");
+       Assert.assertEquals(characterName,"horoscope");
+       //mutation response
+       String characterName = "Robin";
+       String MutationResponse =   given().log().all().header("Content-Type","Application/json")
+        .body("{"query":"mutation($loactionName:String!,$characterName:String!,$episodeName:String!)\n{\n\n \n\n  createLocation(location:{name:$loactionName,type:\"southzone\",dimension:\"234\"})\n\n  {\n\n    id\n\n  }\n\n \n\n  createCharacter(character:{name:$characterName,type:\"abc\",status:\"dead\",species:\"qwe\",gender:\"male\",image:\"png\",originId:130,locationId:130}){\n\n    id\n\n  }\n\n \n\n   createEpisode(episode:{name:$episodeName,air_date:\"1990 june\",episode:\"netflix\"}){\n\n    id\n\n  }\n  \n  deleteLocations(locationIds: [17,14]){\n    locationsDeleted\n  }\n\n}\n\n","variables":{"loactionName":"AUS","characterName":"Robin","episodeName":"spartans"}}")
+        .when().post("https://rahulshettyacademy.com/gq/graphql").then()
+        .extract().response().asString();
+         JsonPath js2 = new JsonPath(MutationResponse);
+       int characterId =  js.get("Data.createCharacter.is");
+       Assert.assertEquals(characterId,6862);
+       
+    }
+}

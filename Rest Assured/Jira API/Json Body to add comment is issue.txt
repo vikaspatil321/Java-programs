@@ -1,0 +1,7 @@
+{
+    "body": "this is comment",
+    "visibility": {
+        "type": "role",
+        "value": "Administrators"
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "body": "comment updated",
+    "visibility": {
+        "type": "role",
+        "value": "Administrators"
+    }
+}
